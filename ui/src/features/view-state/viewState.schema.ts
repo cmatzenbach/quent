@@ -137,7 +137,7 @@ const ruleFacetValues = (subject: string) =>
     .transform(uniqueSorted);
 
 /** The active Selection rule: names and numbers only, never operator ids. */
-const OperatorRuleSchema = z
+export const OperatorRuleSchema = z
   .object({
     search: z
       .string()
@@ -219,7 +219,7 @@ const NvtxSelectionSchema = z
   })
   .strip();
 
-const ResourceFilterSchema = z
+export const ResourceFilterSchema = z
   .object({
     search: z
       .string()
@@ -286,7 +286,7 @@ const ResourceTreeSchema = z
 const ContinuousPaletteSchema = z.enum(enumKeys(CONTINUOUS_PALETTES));
 const StatisticFieldSchema = z.string().min(1);
 
-const DagControlsSchema = z
+export const DagControlsSchema = z
   .object({
     nodeColorField: StatisticFieldSchema.optional(),
     nodeColorPalette: ContinuousPaletteSchema.optional(),
@@ -316,7 +316,7 @@ const DataFlowSchema = z
 
 export const OperatorGroupSchema = z.enum(OPERATOR_TABLE_INDEX_ORDER);
 
-const OperatorTableSchema = z
+export const OperatorTableSchema = z
   .object({
     groupingOrder: z
       .array(OperatorGroupSchema)
